@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Inner Garden – Design Tokens
+ * מקור הצבעים: PRD סעיף 10. יחסי ניגודיות מתועדים ב-docs/decisions.md.
+ * כלל: accent ו-secondary הבהירים משמשים לרקעים ולקישוט בלבד.
+ *       לטקסט על רקע בהיר משתמשים בגרסאות ה-strong.
+ * האתר בגרסה בהירה בלבד ב-MVP (אין מצב כהה).
+ */
+
+:root {
+  /* — Brand palette (PRD) — */
+  --brand-primary: #536b4c;
+  --brand-secondary: #a8b99a;
+  --brand-background: #f6f3ea;
+  --brand-accent: #c98b6b;
+  --brand-foreground: #303830;
+  --brand-surface: #ffffff;
+  --brand-muted: #e6e9dd;
+
+  /* — Text-safe variants (≥4.5:1 on background, surface, muted) — */
+  --brand-primary-strong: #3f5439; /* 7.46 on bg */
+  --brand-secondary-strong: #5a6a52; /* 5.23 on bg */
+  --brand-accent-strong: #8f5638; /* 5.32 on bg */
+  --brand-ink: #1e241e; /* 14.27 on bg; text on accent/secondary */
+  --brand-muted-foreground: #5b6258; /* 5.68 on bg */
+  --brand-input-border: #7d8676; /* 3.41 on bg – UI ≥3:1 */
+  --brand-line: #dcdfd0; /* decorative dividers only */
+  --brand-danger: #a3341f; /* 6.17 on bg */
+
+  /* — shadcn semantic mapping — */
+  --background: var(--brand-background);
+  --foreground: var(--brand-foreground);
+  --card: var(--brand-surface);
+  --card-foreground: var(--brand-foreground);
+  --popover: var(--brand-surface);
+  --popover-foreground: var(--brand-foreground);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-surface); /* 5.87 */
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-ink); /* 7.59 */
+  --muted: var(--brand-muted);
+  --muted-foreground: var(--brand-muted-foreground);
+  --accent: var(--brand-accent);
+  --accent-foreground: var(--brand-ink); /* 5.57 */
+  --destructive: var(--brand-danger);
+  --border: var(--brand-line);
+  --input: var(--brand-input-border);
+  --ring: var(--brand-primary);
+
+  --radius: 1rem;
+}
+
+/* static theme tokens (emitted as real values) */
+@theme {
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  /* colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--brand-primary-strong);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-strong: var(--brand-secondary-strong);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-strong: var(--brand-accent-strong);
+  --color-surface: var(--brand-surface);
+  --color-ink: var(--brand-ink);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* fonts – הפונט מוגדר ב-layout.tsx דרך next/font */
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-body);
+
+  /* radii – organic, generous */
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2.5);
+  --radius-4xl: calc(var(--radius) * 3);
+
+  /* shadows – soft, warm */
+  --shadow-soft: 0 1px 2px rgb(48 56 48 / 0.04), 0 8px 24px -8px rgb(48 56 48 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(48 56 48 / 0.05), 0 18px 40px -12px rgb(48 56 48 / 0.2);
+
+  /* fluid type scale (min @320px → max @1440px) */
+  --text-body: clamp(1.125rem, 1.08rem + 0.22vw, 1.25rem);
+  --text-body--line-height: 1.7;
+  --text-lead: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-lead--line-height: 1.6;
+  --text-h4: clamp(1.25rem, 1.18rem + 0.36vw, 1.5rem);
+  --text-h4--line-height: 1.4;
+  --text-h3: clamp(1.5rem, 1.36rem + 0.71vw, 2rem);
+  --text-h3--line-height: 1.3;
+  --text-h2: clamp(2rem, 1.71rem + 1.43vw, 3rem);
+  --text-h2--line-height: 1.2;
+  --text-h1: clamp(2.5rem, 2.07rem + 2.14vw, 4rem);
+  --text-h1--line-height: 1.12;
+  --text-display: clamp(2.75rem, 2.04rem + 3.57vw, 5.25rem);
+  --text-display--line-height: 1.05;
+}
+
+/* section rhythm – spacing scale: Tailwind default (--spacing: 0.25rem) */
+@utility section-y {
+  padding-block: clamp(4rem, 2.86rem + 5.71vw, 8rem);
+}
+
+@utility rounded-organic {
+  border-radius: 2.5rem 1.25rem 2.5rem 1.25rem / 1.75rem 2.25rem 1.75rem 2.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground text-body;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-bold text-balance text-ink;
+  }
+  h1 {
+    @apply text-h1;
+  }
+  h2 {
+    @apply text-h2;
+  }
+  h3 {
+    @apply text-h3 font-semibold;
+  }
+  h4 {
+    @apply text-h4 font-semibold;
+  }
+  p {
+    @apply text-pretty;
+  }
+  ::selection {
+    background: var(--brand-secondary);
+    color: var(--brand-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--brand-primary);
+    outline-offset: 3px;
+  }
+  /* anchor targets clear the sticky header */
+  [id] {
+    scroll-margin-block-start: 6rem;
+  }
+}
+
+/* <Reveal> – hidden only once armed by JS, never for reduced-motion users */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 700ms var(--ease-organic) var(--reveal-delay, 0ms),
+      transform 700ms var(--ease-organic) var(--reveal-delay, 0ms);
+  }
+  [data-reveal][data-armed] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

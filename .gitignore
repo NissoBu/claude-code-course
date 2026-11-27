@@ -1,0 +1,7 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings & tool output
+.claude/settings.local.json
+.playwright-mcp/
