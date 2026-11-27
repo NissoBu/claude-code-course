@@ -7,7 +7,13 @@
 **סטטוס:**
 - ✅ Phase 01 – Foundation
 - ✅ Phase 02 – Design System
-- ⏳ Phase 03 – Landing Page
+- ✅ Phase 03 – Landing Page
+  - כל 12 האזורים בנויים.
+  - הטופס הוא ממשק בלבד.
+- ⏳ Phase 04 – Motion
+- ⏳ Phase 05 – Lead Integration
+
+**תוכן:** כל הטקסטים נמצאים ב-`src/config/content.ts`.
 
 ## Stack
 

@@ -1,0 +1,30 @@
+import { Container } from "@/components/shared/container"
+import { GardenIllustration } from "@/components/shared/garden-illustration"
+import { Section } from "@/components/shared/section"
+import { LeadFormPreview } from "@/components/forms/lead-form-preview"
+import { Reveal } from "@/components/motion/reveal"
+import { join } from "@/config/content"
+
+/**
+ * Section 11 – Lead Capture. Calm by design: no looping motion near the form (PRD §11).
+ */
+export function LeadCapture() {
+  return (
+    <Section id="join" tone="muted" aria-labelledby="join-title">
+      <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div className="flex flex-col gap-5">
+          <p className="text-base font-semibold tracking-wide text-accent-strong">{join.eyebrow}</p>
+          <h2 id="join-title">{join.title}</h2>
+          <p className="text-lead text-muted-foreground">{join.lead}</p>
+          <div className="hidden w-full max-w-xs pt-4 lg:block">
+            <GardenIllustration tone="onMuted" />
+          </div>
+        </div>
+
+        <Reveal className="rounded-[2rem] bg-surface p-6 shadow-lift sm:p-10">
+          <LeadFormPreview />
+        </Reveal>
+      </Container>
+    </Section>
+  )
+}

@@ -7,7 +7,6 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Header } from "@/components/layout/header"
 import { Container } from "@/components/shared/container"
 import { DraftBadge } from "@/components/shared/draft-badge"
 import { OrganicShape } from "@/components/shared/organic-shape"
@@ -63,10 +62,8 @@ export default function StyleguidePage() {
   if (process.env.NODE_ENV === "production") notFound()
 
   return (
-    <>
-      <Header />
-      <main id="main">
-        <Section id="top">
+    <main id="main" className="flex-1">
+        <Section>
           <Container className="flex flex-col gap-4">
             <SectionHeading
               as="h1"
@@ -217,7 +214,6 @@ export default function StyleguidePage() {
             </form>
           </Container>
         </Section>
-      </main>
-    </>
+    </main>
   )
 }

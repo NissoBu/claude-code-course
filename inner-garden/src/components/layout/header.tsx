@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { buttonVariants } from "@/components/ui/button"
 import { Container } from "@/components/shared/container"
 import { Logo } from "@/components/shared/logo"
@@ -23,9 +25,9 @@ export function Header({ className }: { className?: string }) {
         דילוג לתוכן הראשי
       </a>
       <Container size="wide" className="flex h-18 items-center justify-between gap-6">
-        <a href="#top" className="inline-flex min-h-11 items-center rounded-lg" aria-label={`${siteConfig.name} – לראש הדף`}>
+        <Link href="/#top" className="inline-flex min-h-11 items-center rounded-lg" aria-label={`${siteConfig.name} – לראש הדף`}>
           <Logo />
-        </a>
+        </Link>
 
         <nav aria-label="ניווט ראשי" className="hidden lg:block">
           <ul className="flex items-center gap-1">

@@ -13,7 +13,9 @@ Keep all file operations (create, edit, delete) inside this folder. Ask the user
 Hebrew RTL landing page for recruiting a founding-members group. The PRD (v1.0) is the source of requirements; MVP is a single landing page with **no database and no auth**.
 
 - Stack: Next.js 16 App Router, TypeScript strict, Tailwind CSS 4, shadcn/ui (Base UI, RTL mode), Motion, Lucide.
-- Status: Phase 01 (Foundation) and Phase 02 (Design System) done. Next: Phase 03 – landing sections.
+- Status: Phases 01–03 done (all 12 landing sections; the lead form is UI-only with submit disabled). Next: Phase 04 motion, Phase 05 lead integration.
+- Copy lives in `src/config/content.ts`; sections in `src/components/sections/`.
+- Always import `cn` from `@/lib/utils` (configured for the custom type scale – see ADR-008), never from `"cn"`.
 - Architecture decisions: `inner-garden/docs/decisions.md`. Read it before changing tokens, motion or shadcn components.
 
 Commands (run inside `inner-garden/`). `pnpm` is not on PATH and `corepack enable` needs admin, so use `corepack pnpm`:

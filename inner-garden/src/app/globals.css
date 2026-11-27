@@ -175,6 +175,37 @@
   }
 }
 
+/* SVG line drawing + leaf growth (GardenIllustration). Finished state is the default. */
+@media (prefers-reduced-motion: no-preference) {
+  .draw-in {
+    stroke-dasharray: 1;
+    animation: draw-in 1.6s var(--ease-organic) var(--draw-delay, 200ms) both;
+  }
+  .grow-in {
+    animation: grow-in 900ms var(--ease-organic) var(--draw-delay, 400ms) both;
+  }
+}
+
+@keyframes draw-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 /* <Reveal> – hidden only once armed by JS, never for reduced-motion users */
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal] {
