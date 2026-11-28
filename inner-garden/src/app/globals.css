@@ -124,6 +124,108 @@
   }
 }
 
+/*
+ * ─── The four elements, suggested (ADR-018) ─────────────────────────────────────────────
+ * Motion is scroll-linked or user-started only – nothing auto-plays (WCAG 2.2.2) – and all of
+ * it sits inside prefers-reduced-motion: no-preference. Without support: a still, complete scene.
+ */
+
+/* 🌍 earth: natural paper/soil grain over the whole page – inline SVG noise, ~3.5%, multiplied,
+   never intercepts clicks, removed in forced-colors mode. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.14 0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+@media (forced-colors: active) {
+  body::before {
+    display: none;
+  }
+}
+
+/* 💧 water: ripple rings in the breathing circle (user-started, one pair per inhale) */
+@keyframes ripple {
+  from {
+    scale: 1;
+    opacity: 0.7;
+  }
+  to {
+    scale: 1.55;
+    opacity: 0;
+  }
+}
+.ripple {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ripple {
+    display: block;
+    /* delay via a variable: the animation shorthand would reset a utility-class delay */
+    animation: ripple 3.6s cubic-bezier(0.25, 0.6, 0.35, 1) var(--ripple-delay, 0ms) both;
+  }
+}
+
+@keyframes sun-turn {
+  to {
+    rotate: 40deg;
+  }
+}
+@keyframes dapple-drift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -3% 4%;
+  }
+}
+@keyframes blade-grow {
+  from {
+    scale: 1 0.15;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* ☀️ the sun's rays turn a little as the reader moves down from the hero */
+    .sun-rays {
+      animation: sun-turn linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
+    /* ☀️ komorebi: leaf shadows drift gently with scroll */
+    .dapple {
+      animation: dapple-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* 🌱 grass grows up out of the soil as the meadow edge scrolls into view, slightly staggered */
+    .grass-line {
+      view-timeline-name: --grass;
+      view-timeline-axis: block;
+    }
+    .grass-blade {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: blade-grow var(--ease-organic) both;
+      animation-timeline: --grass;
+      animation-range: entry calc(var(--blade-i, 0) * 3%) cover calc(35% + var(--blade-i, 0) * 3%);
+    }
+  }
+}
+
 /* static theme tokens (emitted as real values) */
 @theme {
   --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);

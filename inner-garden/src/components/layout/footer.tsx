@@ -1,6 +1,7 @@
 import { Container } from "@/components/shared/container"
 import { DraftBadge } from "@/components/shared/draft-badge"
 import { Logo } from "@/components/shared/logo"
+import { EarthStrata, GrassLine } from "@/components/shared/nature"
 import { mainNav } from "@/config/navigation"
 import { siteConfig } from "@/config/site"
 
@@ -18,7 +19,12 @@ async function CopyrightYear() {
 /** Section 12 – Footer. Contact details stay marked until verified (PRD §9). */
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background">
+    // 🌍 the page "lands" on warm earth: meadow edge + soil strata, then an earth-toned ground (ADR-018)
+    <footer className="relative bg-[linear-gradient(180deg,#f1eadf,#eee6d9)]">
+      <div aria-hidden="true" className="absolute inset-x-0 -top-16 sm:-top-20">
+        <GrassLine className="h-16 sm:h-20" count={100} />
+      </div>
+      <EarthStrata className="h-6" />
       <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="flex flex-col gap-3">
           <Logo />

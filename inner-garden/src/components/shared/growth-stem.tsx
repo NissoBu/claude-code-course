@@ -1,3 +1,4 @@
+import { DewDrop } from "@/components/shared/nature"
 import { cn } from "@/lib/utils"
 
 /**
@@ -87,6 +88,8 @@ export function GrowthStem({ variant = "segment", leaves = [], tone = "light", c
           >
             <path d="M2 26C6 10 20 2 38 2 34 18 20 26 2 26Z" />
             <path d="M2 26C14 18 24 12 34 5" fill="none" className={t.vein} strokeWidth="1.2" />
+            {/* 💧 a dew drop on every other leaf (ADR-018) */}
+            {i % 2 === 0 ? <DewDrop cx={24} cy={13} r={2.6} /> : null}
           </svg>
         )
       })}

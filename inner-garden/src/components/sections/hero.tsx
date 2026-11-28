@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { Container } from "@/components/shared/container"
 import { GardenIllustration } from "@/components/shared/garden-illustration"
 import { GrowthStem } from "@/components/shared/growth-stem"
+import { EarthStrata, GrassLine, LightDapple } from "@/components/shared/nature"
 import { hero } from "@/config/content"
 import { joinHref } from "@/config/navigation"
 import { siteConfig } from "@/config/site"
@@ -21,8 +22,17 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="bg-sunrise relative isolate overflow-hidden [view-timeline-name:--stem] [view-timeline-axis:block] [view-timeline-inset:50%]"
+      // overflow-clip (not -hidden): clips the same, but doesn't become a scroll container –
+      // otherwise the grass's view timeline would track the (never-scrolling) hero, not the page
+      className="bg-sunrise relative isolate overflow-clip [view-timeline-name:--stem] [view-timeline-axis:block] [view-timeline-inset:50%]"
     >
+      {/* ☀️ light through leaves, on the illustration side – away from the text (ADR-018) */}
+      <LightDapple className="inset-y-0 end-0 -z-10 w-full lg:w-[55%]" />
+      {/* 🌱🌍 meadow edge: grass rooted in soft soil strata along the bottom of the hero */}
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10">
+        <GrassLine className="h-16 sm:h-20" />
+        <EarthStrata className="-mt-1 h-6" />
+      </div>
       {/* the growth stem starts here as a sprout and runs down the whole page (ADR-013) */}
       <GrowthStem variant="sprout" />
 

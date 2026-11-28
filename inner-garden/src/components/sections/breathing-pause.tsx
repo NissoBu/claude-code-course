@@ -18,7 +18,14 @@ type Phase = "idle" | "inhale" | "exhale" | "done"
  */
 export function BreathingPause({ intro }: { intro: React.ReactNode }) {
   const [phase, setPhase] = useState<Phase>("idle")
+  // counts inhales so each one re-mounts the 💧 ripple rings (restarting their CSS animation)
+  const [breaths, setBreaths] = useState(0)
   const timers = useRef<number[]>([])
+
+  const inhale = () => {
+    setPhase("inhale")
+    setBreaths((b) => b + 1)
+  }
 
   const clear = () => {
     timers.current.forEach((t) => window.clearTimeout(t))
@@ -30,11 +37,11 @@ export function BreathingPause({ intro }: { intro: React.ReactNode }) {
     const { inhaleMs, exhaleMs, cycles } = breathing
     const cycle = inhaleMs + exhaleMs
     for (let i = 0; i < cycles; i++) {
-      timers.current.push(window.setTimeout(() => setPhase("inhale"), i * cycle))
+      if (i > 0) timers.current.push(window.setTimeout(inhale, i * cycle))
       timers.current.push(window.setTimeout(() => setPhase("exhale"), i * cycle + inhaleMs))
     }
     timers.current.push(window.setTimeout(() => setPhase("done"), cycles * cycle))
-    setPhase("inhale")
+    inhale()
   }
 
   const stop = () => {
@@ -69,6 +76,17 @@ export function BreathingPause({ intro }: { intro: React.ReactNode }) {
       {/* the breathing circle: expands on inhale, softens back on exhale */}
       <div className="relative mx-auto grid size-56 place-items-center sm:size-64 lg:size-72" aria-hidden="true">
         <div className="absolute inset-0 rounded-full bg-secondary/25" />
+        {/* 💧 water: two rings spread out like a drop on still water, once per inhale (ADR-018) */}
+        {phase === "inhale" ? (
+          <>
+            <div key={`${breaths}-a`} className="ripple absolute inset-6 rounded-full border-2 border-secondary-strong/40" />
+            <div
+              key={`${breaths}-b`}
+              className="ripple absolute inset-6 rounded-full border border-secondary-strong/30"
+              style={{ "--ripple-delay": "900ms" } as React.CSSProperties}
+            />
+          </>
+        ) : null}
         <div
           className={cn(
             "breath-circle absolute inset-6 rounded-full bg-[radial-gradient(circle_at_40%_35%,var(--brand-secondary-soft),var(--brand-secondary))]",
