@@ -39,7 +39,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="he" dir="rtl" className={`${displayFont.variable} ${bodyFont.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+      {/* Browser extensions (e.g. Grammarly) inject attributes on <body> before hydration.
+          suppressHydrationWarning only ignores attribute diffs on this one element – not its children. */}
+      <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <Header />
         {children}
         <Footer />
