@@ -1,6 +1,7 @@
 import { UserRoundIcon } from "lucide-react"
 
 import { Container } from "@/components/shared/container"
+import { Eyebrow } from "@/components/shared/eyebrow"
 import { DraftBadge } from "@/components/shared/draft-badge"
 import { Section } from "@/components/shared/section"
 import { Reveal } from "@/components/motion/reveal"
@@ -13,7 +14,7 @@ import { founder } from "@/config/content"
  */
 export function Founder() {
   return (
-    <Section id="founder" tone="surface" aria-labelledby="founder-title">
+    <Section id="founder" tone="surface" aria-labelledby="founder-title" stem={{ leaves: [0.4] }}>
       <Container className="grid items-center gap-12 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal className="mx-auto w-full max-w-sm">
           <figure className="relative">
@@ -31,9 +32,9 @@ export function Founder() {
           </figure>
         </Reveal>
 
-        <Reveal delay={120} className="flex flex-col gap-6">
+        <Reveal index={1} className="flex flex-col gap-6">
           <header className="flex flex-col gap-3">
-            <p className="text-base font-semibold tracking-wide text-accent-strong">{founder.eyebrow}</p>
+            <Eyebrow>{founder.eyebrow}</Eyebrow>
             <h2 id="founder-title">{founder.title}</h2>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span className="text-h4 font-semibold text-ink">{founder.name}</span>

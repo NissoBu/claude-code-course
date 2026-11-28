@@ -8,7 +8,7 @@ export function DraftBadge({ className, label = "טיוטה" }: { className?: st
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border border-dashed border-accent-strong bg-surface px-2.5 py-0.5 align-middle text-sm font-medium text-accent-strong",
+        "inline-flex items-center rounded-full border border-dashed border-accent-strong bg-surface px-2.5 py-1 align-middle text-sm font-medium text-accent-strong [text-box:trim-both_cap_alphabetic]",
         className
       )}
     >

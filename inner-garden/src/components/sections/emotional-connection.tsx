@@ -9,7 +9,7 @@ import { emotional } from "@/config/content"
 /** Section 03 – recognition, never fear or judgement (PRD §9). */
 export function EmotionalConnection() {
   return (
-    <Section tone="surface" aria-labelledby="feelings-title">
+    <Section tone="surface" aria-labelledby="feelings-title" stem={{ leaves: [0.3, 0.7] }}>
       <Container className="flex flex-col gap-12">
         <Reveal>
           <SectionHeading id="feelings-title" title={emotional.title} lead={emotional.lead} align="center" />
@@ -23,7 +23,7 @@ export function EmotionalConnection() {
           {emotional.feelings.map((f, i) => (
             <div
               key={f.title}
-              className="flex h-full flex-col gap-2 rounded-3xl border border-border bg-background p-6 transition-colors duration-300 hover:border-secondary"
+              className="squircle flex h-full flex-col gap-2 rounded-3xl border border-border bg-background p-6 [--squircle-radius:2.5rem]"
             >
               <span aria-hidden="true" className="text-h4 font-bold text-accent-strong">
                 {String(i + 1).padStart(2, "0")}

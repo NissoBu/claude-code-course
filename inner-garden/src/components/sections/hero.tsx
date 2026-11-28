@@ -3,6 +3,7 @@ import { ArrowDownIcon } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { Container } from "@/components/shared/container"
 import { GardenIllustration } from "@/components/shared/garden-illustration"
+import { GrowthStem } from "@/components/shared/growth-stem"
 import { OrganicShape } from "@/components/shared/organic-shape"
 import { hero } from "@/config/content"
 import { joinHref } from "@/config/navigation"
@@ -12,7 +13,13 @@ import { cn } from "@/lib/utils"
 /** Section 02 – Hero. The only h1 on the page. */
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden [view-timeline-name:--stem] [view-timeline-axis:block] [view-timeline-inset:50%]"
+    >
+      {/* the growth stem starts here as a sprout and runs down the whole page (ADR-013) */}
+      <GrowthStem variant="sprout" />
       {/* sits behind the illustration (end side), never behind the headline/CTA */}
       <OrganicShape
         variant="pebble"
@@ -21,7 +28,6 @@ export function Hero() {
       />
 
       <Container
-        size="wide"
         className="grid items-center gap-12 pt-10 pb-20 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pt-20 lg:pb-28"
       >
         <div className="flex flex-col items-start gap-7">

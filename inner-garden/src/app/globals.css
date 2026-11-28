@@ -23,6 +23,7 @@
   /* — Text-safe variants (≥4.5:1 on background, surface, muted) — */
   --brand-primary-strong: #3f5439; /* 7.46 on bg */
   --brand-secondary-strong: #5a6a52; /* 5.23 on bg */
+  --brand-secondary-soft: #c2cfb6; /* surface for ink text: 9.72, APCA Lc 72.5 */
   --brand-accent-strong: #8f5638; /* 5.32 on bg */
   --brand-ink: #1e241e; /* 14.27 on bg; text on accent/secondary */
   --brand-muted-foreground: #5b6258; /* 5.68 on bg */
@@ -72,6 +73,7 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-strong: var(--brand-secondary-strong);
+  --color-secondary-soft: var(--brand-secondary-soft);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -206,16 +208,100 @@
   }
 }
 
-/* <Reveal> – hidden only once armed by JS, never for reduced-motion users */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
-    transition:
-      opacity 700ms var(--ease-organic) var(--reveal-delay, 0ms),
-      transform 700ms var(--ease-organic) var(--reveal-delay, 0ms);
-  }
-  [data-reveal][data-armed] {
+/*
+ * <Reveal> – native scroll-driven animation, zero JS (ADR-012).
+ * Unsupported browsers and reduced-motion users simply see the content.
+ * `--reveal-index` staggers items by shifting their range (set by <Stagger>).
+ * Uses the `translate` property so it never fights `transform` hover effects.
+ */
+@keyframes reveal-up {
+  from {
     opacity: 0;
-    transform: translateY(1.5rem);
+    translate: 0 1.5rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: reveal-up var(--ease-organic) both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-index, 0) * 6%) entry calc(60% + var(--reveal-index, 0) * 6%);
+    }
+  }
+}
+
+/*
+ * Header CTA appears only after the hero CTA has scrolled away (home page only),
+ * so the first viewport has a single primary action. `visibility` keeps it out of
+ * the tab order while hidden. Without support / with reduced motion it's always shown.
+ */
+@keyframes header-cta-in {
+  from {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -0.5rem;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:has(#hero-title) .header-cta {
+      animation: header-cta-in linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 50vh 70vh;
+    }
+  }
+}
+
+/*
+ * Growth stem (ADR-013): one line down the page gutter; every section that has a stem
+ * declares `view-timeline: --stem` and draws its own segment.
+ *
+ * Timing: the drawn tip follows the VIEWPORT CENTRE. Sections set
+ * `view-timeline-inset: 50%`, which shrinks the timeline's viewport to a line at the
+ * centre of the screen – so `cover 0%` = section top at centre, `cover 100%` = section
+ * bottom at centre. The segment draws exactly while the reader moves through it, and
+ * the next segment picks up where it ends. A leaf at fraction f sprouts at `cover f`.
+ * (An earlier vh-based calc drifted by ~40% – measured in the browser, see ADR-013.)
+ *
+ * Default (no support / reduced motion) = fully grown, all leaves visible.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* --stem-from/--stem-to: the part of the section the stem element occupies
+       (sprout starts at 58% of the hero, bloom ends at 78% of the join section). */
+    .stem-grow {
+      stroke-dasharray: 1;
+      animation: draw-in linear both;
+      animation-timeline: --stem;
+      animation-range: cover var(--stem-from, 0%) cover var(--stem-to, 100%);
+    }
+    .stem-leaf,
+    .stem-bloom {
+      --at: calc(var(--stem-from, 0%) + var(--leaf-f, 0.5) * (var(--stem-to, 100%) - var(--stem-from, 0%)));
+      animation: grow-in var(--ease-organic) both;
+      animation-timeline: --stem;
+      animation-range: cover var(--at) cover calc(var(--at) + 8%);
+    }
+  }
+}
+
+/* Signature organic corners where supported (Chromium today); plain radius elsewhere. */
+@supports (corner-shape: squircle) {
+  .squircle {
+    corner-shape: squircle;
+    /* squircles read smaller than circular corners at the same radius */
+    border-radius: calc(var(--squircle-radius, 2rem) * 1.6);
   }
 }
 

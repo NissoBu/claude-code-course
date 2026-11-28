@@ -1,43 +1,22 @@
-"use client"
-
-import { useEffect, useRef, useState } from "react"
-import { useInView } from "motion/react"
-
 import { cn } from "@/lib/utils"
 
 type RevealProps = React.ComponentProps<"div"> & {
-  /** Delay in ms – used by <Stagger>. */
-  delay?: number
+  /** Position in a staggered group – shifts the scroll range slightly (see globals.css). */
+  index?: number
 }
 
 /**
- * Scroll-triggered fade-up.
- *
- * Content is never hidden by default (PRD §11):
- * - Server HTML and no-JS visitors see the content as-is.
- * - After mount, only elements that start *below* the viewport are "armed" (hidden),
- *   so nothing above the fold flashes.
- * - `prefers-reduced-motion: reduce` disables the effect in CSS (globals.css).
+ * Scroll-triggered fade-up, driven entirely by CSS (`animation-timeline: view()`).
+ * Server component – no JavaScript, no hydration, no hidden-content risk:
+ * browsers without scroll-driven animations and reduced-motion users just see the content.
+ * See ADR-012 in docs/decisions.md.
  */
-export function Reveal({ delay = 0, className, style, children, ...props }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [armed, setArmed] = useState(false)
-  const inView = useInView(ref, { once: true, amount: 0.15 })
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    // One-time post-mount DOM measurement – can't be derived during render.
-    if (el.getBoundingClientRect().top > window.innerHeight) setArmed(true)
-  }, [])
-
+export function Reveal({ index = 0, className, style, children, ...props }: RevealProps) {
   return (
     <div
-      ref={ref}
       data-reveal=""
-      data-armed={armed && !inView ? "" : undefined}
       className={cn(className)}
-      style={{ ...style, "--reveal-delay": `${delay}ms` } as React.CSSProperties}
+      style={{ ...style, "--reveal-index": index } as React.CSSProperties}
       {...props}
     >
       {children}

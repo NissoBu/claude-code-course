@@ -7,7 +7,7 @@ import { journey } from "@/config/content"
 /** Section 06 – "לחזור לעצמי", shown as a program in development. */
 export function FirstJourney() {
   return (
-    <Section id="journey" aria-labelledby="journey-title">
+    <Section id="journey" aria-labelledby="journey-title" stem={{ leaves: [0.2, 0.5, 0.8] }}>
       <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id="journey-title" eyebrow={journey.eyebrow} title={journey.title} lead={journey.lead} />
@@ -20,7 +20,7 @@ export function FirstJourney() {
         <ol className="relative flex flex-col gap-4 ps-10 before:absolute before:inset-y-3 before:start-[0.9rem] before:w-0.5 before:rounded-full before:bg-secondary">
           {journey.steps.map((step, i) => (
             <li key={step.title}>
-              <Reveal delay={i * 80}>
+              <Reveal index={i}>
                 <div className="relative rounded-3xl bg-surface p-6 shadow-soft">
                   <span
                     aria-hidden="true"

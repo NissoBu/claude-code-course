@@ -1,4 +1,5 @@
 import { Container } from "@/components/shared/container"
+import { Eyebrow } from "@/components/shared/eyebrow"
 import { GardenIllustration } from "@/components/shared/garden-illustration"
 import { Section } from "@/components/shared/section"
 import { LeadFormPreview } from "@/components/forms/lead-form-preview"
@@ -10,10 +11,10 @@ import { join } from "@/config/content"
  */
 export function LeadCapture() {
   return (
-    <Section id="join" tone="muted" aria-labelledby="join-title">
+    <Section id="join" tone="muted" aria-labelledby="join-title" stem={{ variant: "bloom", leaves: [0.35] }}>
       <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div className="flex flex-col gap-5">
-          <p className="text-base font-semibold tracking-wide text-accent-strong">{join.eyebrow}</p>
+          <Eyebrow>{join.eyebrow}</Eyebrow>
           <h2 id="join-title">{join.title}</h2>
           <p className="text-lead text-muted-foreground">{join.lead}</p>
           <div className="hidden w-full max-w-xs pt-4 lg:block">

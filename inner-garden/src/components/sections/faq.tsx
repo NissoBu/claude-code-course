@@ -14,7 +14,7 @@ import { faq } from "@/config/content"
  */
 export function Faq() {
   return (
-    <Section id="faq" tone="surface" aria-labelledby="faq-title">
+    <Section id="faq" tone="surface" aria-labelledby="faq-title" stem={{ leaves: [0.5] }}>
       <Container size="narrow" className="flex flex-col gap-10">
         <Reveal className="flex flex-col items-center gap-4">
           <SectionHeading id="faq-title" eyebrow={faq.eyebrow} title={faq.title} align="center" />

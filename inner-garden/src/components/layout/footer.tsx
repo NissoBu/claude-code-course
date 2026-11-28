@@ -19,7 +19,7 @@ async function CopyrightYear() {
 export function Footer() {
   return (
     <footer className="border-t border-border bg-background">
-      <Container size="wide" className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="flex flex-col gap-3">
           <Logo />
           <p className="text-lead font-semibold text-primary-strong">{siteConfig.slogan}</p>
@@ -60,7 +60,7 @@ export function Footer() {
         </div>
       </Container>
       <div className="border-t border-border">
-        <Container size="wide" className="py-5 text-sm text-muted-foreground">
+        <Container className="py-5 text-sm text-muted-foreground">
           © <CopyrightYear /> {siteConfig.name}. כל הזכויות שמורות.
         </Container>
       </div>

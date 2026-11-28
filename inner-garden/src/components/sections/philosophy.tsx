@@ -1,6 +1,7 @@
 import { HandHeartIcon, LeafIcon, SearchIcon, SunIcon } from "lucide-react"
 
 import { Container } from "@/components/shared/container"
+import { Eyebrow } from "@/components/shared/eyebrow"
 import { OrganicShape } from "@/components/shared/organic-shape"
 import { Section } from "@/components/shared/section"
 import { Reveal } from "@/components/motion/reveal"
@@ -12,15 +13,12 @@ const icons = [HandHeartIcon, LeafIcon, SunIcon, SearchIcon] as const
 /** Section 07 – four principles, on the brand's primary green. */
 export function Philosophy() {
   return (
-    <Section id="philosophy" tone="primary" aria-labelledby="philosophy-title" className="overflow-hidden">
+    <Section id="philosophy" tone="primary" aria-labelledby="philosophy-title" className="overflow-hidden" stem={{ leaves: [0.45] }}>
       <OrganicShape variant="leaf" color="secondary" className="absolute -start-24 -bottom-24 size-96 opacity-20" />
       <Container className="relative flex flex-col gap-12">
         <Reveal>
           <header className="flex max-w-3xl flex-col gap-4">
-            <p className="flex items-center gap-2 text-base font-semibold tracking-wide text-primary-foreground">
-              <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-secondary" />
-              {philosophy.eyebrow}
-            </p>
+            <Eyebrow tone="onPrimary">{philosophy.eyebrow}</Eyebrow>
             <h2 id="philosophy-title">{philosophy.title}</h2>
           </header>
         </Reveal>
@@ -31,7 +29,7 @@ export function Philosophy() {
             return (
               <div
                 key={p.title}
-                className="flex h-full gap-5 rounded-3xl bg-primary-strong/60 p-6 ring-1 ring-surface/15 transition-colors duration-300 hover:bg-primary-strong md:p-8"
+                className="flex h-full gap-5 rounded-3xl bg-primary-strong/60 p-6 ring-1 ring-surface/15 md:p-8"
               >
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-secondary text-ink">
                   <Icon aria-hidden="true" className="size-6" />

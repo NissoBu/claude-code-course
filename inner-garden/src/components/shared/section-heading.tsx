@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/shared/eyebrow"
 import { cn } from "@/lib/utils"
 
 type SectionHeadingProps = {
@@ -28,9 +29,7 @@ export function SectionHeading({
         className
       )}
     >
-      {eyebrow ? (
-        <p className="text-base font-semibold tracking-wide text-accent-strong">{eyebrow}</p>
-      ) : null}
+      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       <Heading id={id}>{title}</Heading>
       {lead ? <p className="text-lead text-muted-foreground">{lead}</p> : null}
     </header>

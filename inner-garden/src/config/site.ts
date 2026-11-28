@@ -14,7 +14,7 @@ export const siteConfig = {
   nameEn: "Inner Garden",
   slogan: "לגלות. לשחק. לצמוח.",
   description:
-    "גן פנימי – מרחב להתפתחות אישית, גילוי עצמי וצמיחה משותפת. בקצב שלך, בדרך שלך.",
+    "גן פנימי – מרחב להתפתחות אישית, גילוי עצמי וצמיחה משותפת. בקצב שלכם, בדרך שלכם.",
   status: "המיזם בשלבי הקמה",
 
   /** Canonical domain – not yet chosen (PRD §25). */
