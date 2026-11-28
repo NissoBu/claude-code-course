@@ -4,62 +4,66 @@ import { buttonVariants } from "@/components/ui/button"
 import { Container } from "@/components/shared/container"
 import { GardenIllustration } from "@/components/shared/garden-illustration"
 import { GrowthStem } from "@/components/shared/growth-stem"
-import { OrganicShape } from "@/components/shared/organic-shape"
 import { hero } from "@/config/content"
 import { joinHref } from "@/config/navigation"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 
-/** Section 02 – Hero. The only h1 on the page. */
+const dawn = (i: number) => ({ "--dawn-index": i }) as React.CSSProperties
+
+/**
+ * Section 02 – Hero. The only h1 on the page.
+ * Sunrise prototype: a calm focal message bathed in soft morning light – no pulsing or bouncing
+ * elements. The PRD's two CTAs stay (one filled, one quiet), because calm ≠ directionless.
+ */
 export function Hero() {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden [view-timeline-name:--stem] [view-timeline-axis:block] [view-timeline-inset:50%]"
+      className="bg-sunrise relative isolate overflow-hidden [view-timeline-name:--stem] [view-timeline-axis:block] [view-timeline-inset:50%]"
     >
       {/* the growth stem starts here as a sprout and runs down the whole page (ADR-013) */}
       <GrowthStem variant="sprout" />
-      {/* sits behind the illustration (end side), never behind the headline/CTA */}
-      <OrganicShape
-        variant="pebble"
-        color="muted"
-        className="absolute -end-32 -bottom-32 -z-10 size-[30rem] opacity-50"
-      />
 
-      <Container
-        className="grid items-center gap-12 pt-10 pb-20 md:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pt-20 lg:pb-28"
-      >
-        <div className="flex flex-col items-start gap-7">
-          <p className="inline-flex items-center gap-2.5 rounded-full bg-surface px-4 py-2 text-base font-medium text-secondary-strong shadow-soft">
-            <span aria-hidden="true" className="relative flex size-2.5">
-              <span className="absolute inset-0 rounded-full bg-accent motion-safe:animate-ping motion-safe:[animation-duration:2.4s] motion-safe:[animation-iteration-count:3]" />
-              <span className="relative size-2.5 rounded-full bg-accent" />
-            </span>
+      <Container className="grid items-center gap-14 pt-16 pb-24 md:pt-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:pt-32 lg:pb-36">
+        <div className="flex flex-col items-start gap-8">
+          <p
+            className="dawn-in inline-flex items-center gap-2.5 rounded-full border border-border px-4 py-1.5 text-base font-medium text-secondary-strong"
+            style={dawn(0)}
+          >
+            <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
             {hero.status}
             <span className="hidden sm:inline">· {hero.statusDetail}</span>
           </p>
 
-          <h1 id="hero-title" className="text-display">
+          <h1 id="hero-title" className="dawn-in text-display" style={dawn(1)}>
             {hero.title}
           </h1>
 
-          <p className="max-w-xl text-lead text-muted-foreground">{hero.lead}</p>
+          <p className="dawn-in max-w-xl text-lead text-muted-foreground" style={dawn(2)}>
+            {hero.lead}
+          </p>
 
-          <p className="text-h4 font-semibold text-primary-strong">{siteConfig.slogan}</p>
+          <p className="dawn-in font-heading text-h4 font-medium text-primary" style={dawn(3)}>
+            {siteConfig.slogan}
+          </p>
 
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
-            <a href={joinHref} className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
+          <div
+            className="dawn-in flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row sm:items-center sm:gap-5"
+            style={dawn(4)}
+          >
+            <a href={joinHref} className={cn(buttonVariants({ variant: "accent", size: "lg" }), "w-full sm:w-auto")}>
               {siteConfig.cta.primary}
             </a>
             <a href="#about" className={cn(buttonVariants({ variant: "ghost", size: "lg" }), "w-full sm:w-auto")}>
               {siteConfig.cta.secondary}
-              <ArrowDownIcon aria-hidden="true" className="motion-safe:animate-bounce motion-safe:[animation-iteration-count:2]" />
+              <ArrowDownIcon aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-md lg:max-w-none">
+        <div className="dawn-in mx-auto w-full max-w-sm lg:max-w-md" style={dawn(2)}>
           <GardenIllustration />
         </div>
       </Container>

@@ -11,24 +11,30 @@
  */
 
 :root {
-  /* — Brand palette (PRD) — */
-  --brand-primary: #536b4c;
-  --brand-secondary: #a8b99a;
-  --brand-background: #f6f3ea;
-  --brand-accent: #c98b6b;
-  --brand-foreground: #303830;
-  --brand-surface: #ffffff;
-  --brand-muted: #e6e9dd;
+  /*
+   * PROTOTYPE – "Meditative wild garden at sunrise" (Wabi-Sabi / Japandi), branch design/sunrise-prototype.
+   * Measured with contrast.mjs (WCAG 2.2 gate, APCA Lc info). Previous palette: see git main.
+   */
+  /* — Brand palette — */
+  --brand-primary: #3b624b; /* moss – white text 6.92 / Lc 89 */
+  --brand-secondary: #a8b99a; /* sage – decoration only */
+  --brand-background: #faf6f0; /* sunlit linen */
+  --brand-accent: #d98a4e; /* sunrise glow – decoration/fills only (white text fails: 2.73) */
+  --brand-foreground: #242e26; /* forest charcoal – 13.06 / Lc 96 */
+  --brand-surface: #fffdf9; /* warm white cards */
+  --brand-muted: #f1f4ee; /* morning mist */
+  --brand-clay: #efece6; /* pale sage-clay */
 
   /* — Text-safe variants (≥4.5:1 on background, surface, muted) — */
-  --brand-primary-strong: #3f5439; /* 7.46 on bg */
-  --brand-secondary-strong: #5a6a52; /* 5.23 on bg */
+  --brand-primary-strong: #2e4e3b; /* 8.60 / Lc 86 */
+  --brand-secondary-strong: #4f6150; /* 6.18 / Lc 78 */
   --brand-secondary-soft: #c2cfb6; /* surface for ink text: 9.72, APCA Lc 72.5 */
-  --brand-accent-strong: #8f5638; /* 5.32 on bg */
-  --brand-ink: #1e241e; /* 14.27 on bg; text on accent/secondary */
-  --brand-muted-foreground: #5b6258; /* 5.68 on bg */
-  --brand-input-border: #7d8676; /* 3.41 on bg – UI ≥3:1 */
-  --brand-line: #dcdfd0; /* decorative dividers only */
+  --brand-accent-strong: #a5582b; /* sunrise deep – focal CTA, white 5.21 / Lc 81; as text 4.84 */
+  --brand-accent-deep: #8f4a22; /* CTA hover – white 6.62 */
+  --brand-ink: #1b231d; /* 14.95 / Lc 98 */
+  --brand-muted-foreground: #566358; /* dry earth – 5.87 / Lc 76 */
+  --brand-input-border: #858f82; /* 3.12 on bg, 3.31 on cards – UI ≥3:1 */
+  --brand-line: #e2e6dc; /* whisper-thin – decorative card borders only */
   --brand-danger: #a3341f; /* 6.17 on bg */
 
   /* — shadcn semantic mapping — */
@@ -79,6 +85,8 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-strong: var(--brand-accent-strong);
+  --color-accent-deep: var(--brand-accent-deep);
+  --color-clay: var(--brand-clay);
   --color-surface: var(--brand-surface);
   --color-ink: var(--brand-ink);
   --color-destructive: var(--destructive);
@@ -88,7 +96,7 @@
 
   /* fonts – הפונט מוגדר ב-layout.tsx דרך next/font */
   --font-sans: var(--font-body);
-  --font-heading: var(--font-body);
+  --font-heading: var(--font-display); /* Frank Ruhl Libre – literary Hebrew serif */
 
   /* radii – organic, generous */
   --radius-sm: calc(var(--radius) * 0.5);
@@ -100,12 +108,13 @@
   --radius-4xl: calc(var(--radius) * 3);
 
   /* shadows – soft, warm */
-  --shadow-soft: 0 1px 2px rgb(48 56 48 / 0.04), 0 8px 24px -8px rgb(48 56 48 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(48 56 48 / 0.05), 0 18px 40px -12px rgb(48 56 48 / 0.2);
+  /* barely-there warm shadows (sunrise prototype) */
+  --shadow-soft: 0 10px 30px -10px rgb(36 46 38 / 0.06);
+  --shadow-lift: 0 18px 44px -14px rgb(36 46 38 / 0.1);
 
   /* fluid type scale (min @320px → max @1440px) */
   --text-body: clamp(1.125rem, 1.08rem + 0.22vw, 1.25rem);
-  --text-body--line-height: 1.7;
+  --text-body--line-height: 1.75;
   --text-lead: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   --text-lead--line-height: 1.6;
   --text-h4: clamp(1.25rem, 1.18rem + 0.36vw, 1.5rem);
@@ -115,14 +124,28 @@
   --text-h2: clamp(2rem, 1.71rem + 1.43vw, 3rem);
   --text-h2--line-height: 1.2;
   --text-h1: clamp(2.5rem, 2.07rem + 2.14vw, 4rem);
-  --text-h1--line-height: 1.12;
+  --text-h1--line-height: 1.15;
   --text-display: clamp(2.75rem, 2.04rem + 3.57vw, 5.25rem);
-  --text-display--line-height: 1.05;
+  --text-display--line-height: 1.12; /* serif Hebrew needs a little more air */
 }
 
 /* section rhythm – spacing scale: Tailwind default (--spacing: 0.25rem) */
 @utility section-y {
-  padding-block: clamp(4rem, 2.86rem + 5.71vw, 8rem);
+  /* 100–140px: slow, unhurried rhythm (sunrise prototype) */
+  padding-block: clamp(6.25rem, 5.36rem + 2.86vw, 8.75rem);
+}
+
+/* Hero "morning light": diffused sunrise peach + dew green melting into the linen background. */
+@utility bg-sunrise {
+  background-color: var(--brand-background);
+  background-image:
+    radial-gradient(ellipse 70% 60% at 78% -10%, rgb(244 194 146 / 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 15% 0%, rgb(218 232 219 / 0.28), transparent 70%);
+}
+
+/* Arch frame for portraits / botanical imagery (founder photo slot). */
+@utility rounded-arch {
+  border-radius: 999px 999px 2rem 2rem;
 }
 
 @utility rounded-organic {
@@ -146,7 +169,7 @@
   h2,
   h3,
   h4 {
-    @apply font-heading font-bold text-balance text-ink;
+    @apply font-heading font-semibold text-balance text-ink;
   }
   h1 {
     @apply text-h1;
@@ -162,6 +185,7 @@
   }
   p {
     @apply text-pretty;
+    max-inline-size: 65ch; /* slow, comfortable measure */
   }
   ::selection {
     background: var(--brand-secondary);
@@ -230,8 +254,31 @@
     [data-reveal] {
       animation: reveal-up var(--ease-organic) both;
       animation-timeline: view();
-      animation-range: entry calc(var(--reveal-index, 0) * 6%) entry calc(60% + var(--reveal-index, 0) * 6%);
+      /* sunrise prototype: a longer range = a slower, more meditative unfolding */
+      animation-range: entry calc(var(--reveal-index, 0) * 6%) entry calc(90% + var(--reveal-index, 0) * 6%);
     }
+  }
+}
+
+/*
+ * Meditative entrance for the hero copy: a slow 1.2s fade on first paint (sunrise prototype).
+ * Entrances may be slow; hover/press feedback stays ~200ms so the UI never feels unresponsive.
+ */
+@keyframes dawn-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dawn-in {
+    animation: dawn-in 1.2s var(--ease-organic) both;
+    animation-delay: calc(var(--dawn-index, 0) * 150ms);
   }
 }
 

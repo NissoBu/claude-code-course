@@ -14,8 +14,8 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-primary text-primary-foreground shadow-soft hover:bg-primary-strong hover:shadow-lift",
-        accent:
-          "bg-accent text-accent-foreground shadow-soft hover:bg-[color-mix(in_srgb,var(--accent),var(--brand-ink)_12%)] hover:shadow-lift",
+        // sunrise focal CTA: deep sunrise + white (5.21 / Lc 81); light sunrise is decoration only
+        accent: "bg-accent-strong text-primary-foreground shadow-soft hover:bg-accent-deep hover:shadow-lift",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_srgb,var(--secondary),var(--brand-ink)_10%)]",
         outline:
