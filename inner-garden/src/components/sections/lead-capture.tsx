@@ -1,6 +1,6 @@
 import { Container } from "@/components/shared/container"
 import { Eyebrow } from "@/components/shared/eyebrow"
-import { ArchPhoto } from "@/components/shared/arch-photo"
+import { MistPhoto } from "@/components/shared/mist-photo"
 import { Section } from "@/components/shared/section"
 import { LeadFormPreview } from "@/components/forms/lead-form-preview"
 import { Reveal } from "@/components/motion/reveal"
@@ -17,8 +17,9 @@ export function LeadCapture() {
           <Eyebrow>{join.eyebrow}</Eyebrow>
           <h2 id="join-title">{join.title}</h2>
           <p className="text-lead text-muted-foreground">{join.lead}</p>
-          {/* dew on moss – a still, close detail beside the form (no motion near the form) */}
-          <ArchPhoto photo="dew" sizes="20rem" className="mt-4 hidden max-w-[18rem] lg:block" />
+          {/* a drop resting on still water, ripples around it – "the drop was never separate from
+              the sea": joining a circle you already belong to. A still image (no motion near the form) */}
+          <MistPhoto photo="dew" shape="pool" sizes="26rem" className="hidden max-w-[24rem] lg:block" />
         </div>
 
         <Reveal className="rounded-[2rem] border border-border bg-surface p-6 shadow-soft sm:p-10">

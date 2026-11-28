@@ -11,20 +11,19 @@ export function FirstJourney() {
       <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
           <SectionHeading id="journey-title" eyebrow={journey.eyebrow} title={journey.title} lead={journey.lead} />
-          <p className="rounded-2xl border border-dashed border-secondary-strong/50 bg-surface p-4 text-base text-muted-foreground">
-            {journey.note}
-          </p>
+          <p className="border-s-2 border-secondary ps-4 text-base text-muted-foreground">{journey.note}</p>
         </Reveal>
 
-        {/* A vertical "growth line" – each step is a node on the stem. */}
-        <ol className="relative flex flex-col gap-4 ps-10 before:absolute before:inset-y-3 before:start-[0.9rem] before:w-0.5 before:rounded-full before:bg-secondary">
+        {/* A vertical "growth line" – each step is a node on the stem. Open text, no cards:
+            the line itself carries the sequence (design review – flow, ADR-019). */}
+        <ol className="relative flex flex-col gap-9 ps-12 before:absolute before:inset-y-3 before:start-[0.9rem] before:w-0.5 before:rounded-full before:bg-secondary">
           {journey.steps.map((step, i) => (
             <li key={step.title}>
               <Reveal index={i}>
-                <div className="relative rounded-3xl border border-border bg-surface p-6 shadow-soft">
+                <div className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute -start-10 top-6 grid size-8 place-items-center rounded-full border-4 border-background bg-primary text-sm font-bold text-primary-foreground"
+                    className="absolute -start-12 top-0.5 grid size-8 place-items-center rounded-full border-4 border-background bg-primary text-sm font-bold text-primary-foreground"
                   >
                     {i + 1}
                   </span>

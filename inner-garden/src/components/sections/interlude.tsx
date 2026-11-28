@@ -1,5 +1,5 @@
 import { Container } from "@/components/shared/container"
-import { GardenPhoto } from "@/components/shared/garden-photo"
+import { MistPhoto } from "@/components/shared/mist-photo"
 import { Section } from "@/components/shared/section"
 import { Reveal } from "@/components/motion/reveal"
 import type { GardenPhotoKey } from "@/config/images"
@@ -22,9 +22,7 @@ export function Interlude({ text, photo }: { text: string; photo?: GardenPhotoKe
       </Container>
       {photo ? (
         <Container className="mt-12">
-          <div className="relative h-36 overflow-hidden rounded-[2rem] [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)] sm:h-48 lg:h-56">
-            <GardenPhoto photo={photo} sizes="(min-width: 1152px) 72rem, 100vw" />
-          </div>
+          <MistPhoto photo={photo} shape="strip" sizes="(min-width: 1152px) 72rem, 100vw" />
         </Container>
       ) : null}
     </Section>

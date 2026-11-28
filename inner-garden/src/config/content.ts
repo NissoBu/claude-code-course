@@ -153,6 +153,17 @@ export const faq = {
   draft: true,
 } as const
 
+/**
+ * The quote above the meadow at the foot of the page (ADR-019). Verified against the source text
+ * (Sefaria, Likutei Moharan II:63, rabenubook.com edition): "כִּי כָל עֵשֶׂב וָעֵשֶׂב יֵשׁ לוֹ שִׁירָה שֶׁאוֹמֵר".
+ * Quoted as a fragment, without the leading "כי" (hence כָּל with dagesh) and the trailing "שאומר".
+ */
+export const fieldQuote = {
+  text: "כָּל עֵשֶׂב וָעֵשֶׂב יֵשׁ לוֹ שִׁירָה",
+  author: "רבי נחמן מברסלב",
+  source: "ליקוטי מוהר״ן תניינא, ס״ג",
+} as const
+
 export const join = {
   eyebrow: "הצטרפות",
   title: "המסע מתחיל כאן.",
@@ -173,7 +184,8 @@ export const join = {
  */
 export const breathing = {
   eyebrow: "רגע נשימה",
-  title: "לפני שממשיכים – נשימה אחת",
+  //   keeps the dash glued to the line above – a dash must not open a line (Hebrew typography)
+  title: "לפני שממשיכים – נשימה אחת",
   lead: "הזמנה קטנה לעצור לחצי דקה. שלוש נשימות איטיות, בקצב של העיגול. אפשר לעצור בכל רגע.",
   start: "להתחיל לנשום",
   stop: "לעצור",
