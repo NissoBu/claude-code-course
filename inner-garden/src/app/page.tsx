@@ -24,7 +24,7 @@ export default function HomePage() {
       <EmotionalConnection />
       <BreathingMoment />
       <About />
-      <Interlude text={interludes.afterAbout} />
+      <Interlude text={interludes.afterAbout} photo="grasses" />
       <CoreExperience />
       <FirstJourney />
       <Philosophy />

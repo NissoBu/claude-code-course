@@ -1,6 +1,6 @@
 import { Container } from "@/components/shared/container"
 import { Eyebrow } from "@/components/shared/eyebrow"
-import { GardenIllustration } from "@/components/shared/garden-illustration"
+import { ArchPhoto } from "@/components/shared/arch-photo"
 import { Section } from "@/components/shared/section"
 import { LeadFormPreview } from "@/components/forms/lead-form-preview"
 import { Reveal } from "@/components/motion/reveal"
@@ -17,9 +17,8 @@ export function LeadCapture() {
           <Eyebrow>{join.eyebrow}</Eyebrow>
           <h2 id="join-title">{join.title}</h2>
           <p className="text-lead text-muted-foreground">{join.lead}</p>
-          <div className="hidden w-full max-w-xs pt-4 lg:block">
-            <GardenIllustration tone="onMuted" />
-          </div>
+          {/* dew on moss – a still, close detail beside the form (no motion near the form) */}
+          <ArchPhoto photo="dew" sizes="20rem" className="mt-4 hidden max-w-[18rem] lg:block" />
         </div>
 
         <Reveal className="rounded-[2rem] border border-border bg-surface p-6 shadow-soft sm:p-10">

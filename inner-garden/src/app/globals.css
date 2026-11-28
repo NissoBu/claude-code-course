@@ -309,6 +309,13 @@ body::before {
     radial-gradient(ellipse 60% 55% at 15% 0%, rgb(218 232 219 / 0.28), transparent 70%);
 }
 
+/* Same sunrise glow without a background colour – layered above the hero photograph. */
+@utility sunrise-glow {
+  background-image:
+    radial-gradient(ellipse 70% 60% at 78% -10%, rgb(244 194 146 / 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 15% 0%, rgb(218 232 219 / 0.28), transparent 70%);
+}
+
 /* Arch frame for portraits / botanical imagery (founder photo slot). */
 @utility rounded-arch {
   border-radius: 999px 999px 2rem 2rem;

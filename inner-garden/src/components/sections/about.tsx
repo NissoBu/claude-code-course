@@ -1,5 +1,6 @@
 import { ShapesIcon, SproutIcon } from "lucide-react"
 
+import { ArchPhoto } from "@/components/shared/arch-photo"
 import { Container } from "@/components/shared/container"
 import { BotanicalSprig } from "@/components/shared/botanical-sprig"
 import { Section } from "@/components/shared/section"
@@ -26,8 +27,10 @@ export function About() {
   return (
     <Section id="about" aria-labelledby="about-title" stem={{ leaves: [0.5] }}>
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-12">
-        <Reveal className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
+        <Reveal className="flex flex-col gap-10 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <SectionHeading id="about-title" eyebrow={about.eyebrow} title={about.title} lead={about.lead} />
+          {/* a "window" onto the garden path (ADR-017) */}
+          <ArchPhoto photo="path" sizes="(min-width: 1024px) 22rem, 70vw" className="mx-auto max-w-[18rem] lg:mx-0 lg:max-w-[20rem]" />
         </Reveal>
 
         <div className="flex flex-col gap-8 lg:col-span-7 lg:pt-24">
