@@ -166,3 +166,31 @@ export const join = {
   },
   pendingNote: "הטופס יחובר לשליחה בשלב 05 – כרגע הוא לתצוגה בלבד.",
 } as const
+
+/**
+ * Meditative elements (sunrise prototype). Copy written for this build – draft, needs approval.
+ * The breathing moment is an invitation, not a therapeutic exercise (PRD §20).
+ */
+export const breathing = {
+  eyebrow: "רגע נשימה",
+  title: "לפני שממשיכים – נשימה אחת",
+  lead: "הזמנה קטנה לעצור לחצי דקה. שלוש נשימות איטיות, בקצב של העיגול. אפשר לעצור בכל רגע.",
+  start: "להתחיל לנשום",
+  stop: "לעצור",
+  again: "עוד פעם",
+  inhale: "שאיפה…",
+  exhale: "נשיפה…",
+  idle: "כשתרצו",
+  done: "יפה. אפשר להמשיך כשמתאים לכם.",
+  /** ~6 breaths/min: 4s in, 6s out – a slow, commonly recommended calming pace. */
+  inhaleMs: 4000,
+  exhaleMs: 6000,
+  cycles: 3,
+  draft: true,
+} as const
+
+export const interludes = {
+  afterAbout: "צמיחה קורית לאט – ובקצב שלכם.",
+  beforeJoin: "כשתרגישו מוכנים, הגן כאן.",
+  draft: true,
+} as const

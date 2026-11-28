@@ -38,7 +38,9 @@
   --brand-danger: #a3341f; /* 6.17 on bg */
 
   /* — shadcn semantic mapping — */
-  --background: var(--brand-background);
+  /* page + muted surfaces take a small tint of the scroll-driven "daylight" (see "A day in the garden").
+     Cards (surface) stay untinted so reading surfaces never shift. */
+  --background: color-mix(in oklab, var(--brand-background), var(--daylight) 12%);
   --foreground: var(--brand-foreground);
   --card: var(--brand-surface);
   --card-foreground: var(--brand-foreground);
@@ -48,7 +50,7 @@
   --primary-foreground: var(--brand-surface); /* 5.87 */
   --secondary: var(--brand-secondary);
   --secondary-foreground: var(--brand-ink); /* 7.59 */
-  --muted: var(--brand-muted);
+  --muted: color-mix(in oklab, var(--brand-muted), var(--daylight) 8%);
   --muted-foreground: var(--brand-muted-foreground);
   --accent: var(--brand-accent);
   --accent-foreground: var(--brand-ink); /* 5.57 */
@@ -58,6 +60,68 @@
   --ring: var(--brand-primary);
 
   --radius: 1rem;
+}
+
+/*
+ * "A day in the garden" (meditative element #2): the page light moves from dawn (hero)
+ * through soft midday mist to golden evening light at the signup form, tied to scroll.
+ * `--daylight` is a registered color so it can animate; its initial value equals the
+ * background, i.e. NO tint when scroll timelines are unsupported or motion is reduced.
+ */
+@property --daylight {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #faf6f0;
+}
+
+@keyframes daylight {
+  0% {
+    --daylight: rgb(246 196 150); /* dawn peach */
+  }
+  35% {
+    --daylight: rgb(214 232 218); /* morning dew */
+  }
+  70% {
+    --daylight: rgb(226 234 222); /* soft midday mist */
+  }
+  100% {
+    --daylight: rgb(240 198 136); /* golden evening */
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      animation: daylight linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/*
+ * Breathing moment (meditative element #1): the circle grows over the inhale and softens
+ * over the exhale. Durations come from content (≈6 breaths/min). Reduced motion: no scaling –
+ * the words guide the breath.
+ */
+.breath-circle {
+  scale: 0.62;
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .breath-circle.is-inhale {
+    scale: 1;
+    opacity: 1;
+    transition:
+      scale var(--inhale-ms, 4s) cubic-bezier(0.45, 0, 0.55, 1),
+      opacity var(--inhale-ms, 4s) ease-in-out;
+  }
+  .breath-circle.is-exhale {
+    scale: 0.62;
+    opacity: 0.85;
+    transition:
+      scale var(--exhale-ms, 6s) cubic-bezier(0.45, 0, 0.55, 1),
+      opacity var(--exhale-ms, 6s) ease-in-out;
+  }
 }
 
 /* static theme tokens (emitted as real values) */
