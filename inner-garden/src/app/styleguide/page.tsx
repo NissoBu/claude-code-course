@@ -23,18 +23,21 @@ export const metadata: Metadata = {
 
 /** Ratios measured with the WCAG 2.x formula (see docs/decisions.md). */
 const swatches = [
-  { name: "Primary", token: "bg-primary", hex: "#536B4C", note: "5.29 על רקע · טקסט לבן 5.87" },
-  { name: "Primary strong", token: "bg-primary-strong", hex: "#3F5439", note: "טקסט · 7.46" },
-  { name: "Secondary", token: "bg-secondary", hex: "#A8B99A", note: "רקע/קישוט בלבד · 1.88" },
-  { name: "Secondary strong", token: "bg-secondary-strong", hex: "#5A6A52", note: "טקסט · 5.23" },
-  { name: "Accent", token: "bg-accent", hex: "#C98B6B", note: "רקע/קישוט בלבד · 2.56" },
-  { name: "Accent strong", token: "bg-accent-strong", hex: "#8F5638", note: "טקסט · 5.32" },
-  { name: "Background", token: "bg-background", hex: "#F6F3EA", note: "רקע הדף" },
-  { name: "Surface", token: "bg-surface", hex: "#FFFFFF", note: "כרטיסים, שדות" },
-  { name: "Muted", token: "bg-muted", hex: "#E6E9DD", note: "אזורים משניים" },
-  { name: "Foreground", token: "bg-foreground", hex: "#303830", note: "טקסט גוף · 10.92" },
-  { name: "Ink", token: "bg-ink", hex: "#1E241E", note: "כותרות, טקסט על accent · 14.27" },
-  { name: "Muted foreground", token: "bg-muted-foreground", hex: "#5B6258", note: "טקסט משני · 5.68" },
+  { name: "Primary · moss", token: "bg-primary", hex: "#3B624B", note: "טקסט לבן 6.92 · על רקע 6.43" },
+  { name: "Primary strong", token: "bg-primary-strong", hex: "#2E4E3B", note: "טקסט · 8.60" },
+  { name: "Accent · sunrise", token: "bg-accent", hex: "#D98A4E", note: "הילה/קישוט בלבד · לבן נכשל (2.73)" },
+  { name: "Accent strong · CTA", token: "bg-accent-strong", hex: "#A5582B", note: "כפתור ראשי · לבן 5.21 · Lc 81" },
+  { name: "Accent deep · hover", token: "bg-accent-deep", hex: "#8F4A22", note: "ריחוף על הכפתור · לבן 6.62" },
+  { name: "Secondary · sage", token: "bg-secondary", hex: "#A8B99A", note: "קישוט בלבד" },
+  { name: "Secondary strong", token: "bg-secondary-strong", hex: "#4F6150", note: "טקסט · 6.18" },
+  { name: "Background · linen", token: "bg-background", hex: "#FAF6F0", note: "רקע הדף (+ גוון 'יום בגן' 12%)" },
+  { name: "Surface · warm white", token: "bg-surface", hex: "#FFFDF9", note: "כרטיסים, שדות – לא משתנה בגלילה" },
+  { name: "Muted · mist", token: "bg-muted", hex: "#F1F4EE", note: "אזורים וכרטיסים רכים" },
+  { name: "Clay", token: "bg-clay", hex: "#EFECE6", note: "כרטיסים רכים" },
+  { name: "Foreground", token: "bg-foreground", hex: "#242E26", note: "טקסט גוף · 13.06 · Lc 96" },
+  { name: "Ink", token: "bg-ink", hex: "#1B231D", note: "כותרות · 14.95" },
+  { name: "Muted foreground", token: "bg-muted-foreground", hex: "#566358", note: "טקסט משני · 5.87 · Lc 76" },
+  { name: "Input border", token: "bg-input", hex: "#858F82", note: "מסגרת שדות · 3.12 (UI ≥3)" },
 ] as const
 
 const typeScale = [
@@ -72,7 +75,7 @@ export default function StyleguidePage() {
               lead="תצוגה פנימית לבדיקת טוקנים, טיפוגרפיה ורכיבים. לא מוצגת בסביבת Production."
             />
             <p>
-              <DraftBadge label="פונט Heebo זמני" />
+              <DraftBadge label="כותרות Frank Ruhl Libre · גוף Assistant" />
             </p>
           </Container>
         </Section>
@@ -80,7 +83,7 @@ export default function StyleguidePage() {
         {/* Colors */}
         <Section tone="surface" aria-labelledby="sg-colors">
           <Container className="flex flex-col gap-10">
-            <SectionHeading id="sg-colors" title="צבעים" lead="יחס ניגודיות מול רקע הדף. סף AA לטקסט רגיל: 4.5." />
+            <SectionHeading id="sg-colors" title="צבעים" lead="כיוון ״גן בזריחה״. יחס ניגודיות WCAG 2.2 מול רקע הדף (סף לטקסט רגיל: 4.5), ו-APCA לעיון." />
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {swatches.map((s) => (
                 <li key={s.name} className="flex items-center gap-4 rounded-2xl border border-border p-3">

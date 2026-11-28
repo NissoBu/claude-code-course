@@ -28,7 +28,7 @@ const meta = {
   journal: {
     icon: NotebookPenIcon,
     // secondary-soft: ink text reaches APCA Lc 72.5 (plain secondary was Lc 60)
-    tile: "bg-secondary-soft text-ink",
+    tile: "bg-clay text-ink",
     heading: "",
     iconWrap: "bg-surface text-primary-strong",
     badge: "bg-surface text-ink",
@@ -102,7 +102,7 @@ export function CoreExperience() {
                 <Reveal index={i} className="h-full">
                   <article
                     className={cn(
-                      "squircle relative isolate flex h-full flex-col justify-end gap-4 overflow-hidden rounded-[2rem] p-7 shadow-soft md:p-9",
+                      "squircle relative isolate flex h-full flex-col justify-end gap-4 overflow-hidden rounded-[2rem] border border-border p-7 shadow-soft md:p-9",
                       m.tile
                     )}
                   >

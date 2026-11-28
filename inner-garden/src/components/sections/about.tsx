@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 
 const icons = [SproutIcon, ShapesIcon] as const
 
-// Sunrise prototype: soft mist / clay surfaces instead of solid colour blocks – lower visual load.
+// ADR-015: soft mist / clay surfaces instead of solid colour blocks – lower visual load.
 // Text stays foreground on both (12.7 / 11.9 : 1); headings in moss serif.
 const styles = [
   { card: "bg-muted", icon: "bg-secondary/60 text-primary-strong", offset: "" },

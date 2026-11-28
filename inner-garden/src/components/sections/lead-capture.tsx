@@ -22,7 +22,7 @@ export function LeadCapture() {
           </div>
         </div>
 
-        <Reveal className="rounded-[2rem] bg-surface p-6 shadow-lift sm:p-10">
+        <Reveal className="rounded-[2rem] border border-border bg-surface p-6 shadow-soft sm:p-10">
           <LeadFormPreview />
         </Reveal>
       </Container>

@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site"
 import "./globals.css"
 
 /**
- * Typography (sunrise prototype – PRD §10 leaves the final choice to the design stage):
+ * Typography (ADR-015 – PRD §10 leaves the final choice to the design stage):
  * - Headings: Frank Ruhl Libre – a literary Hebrew serif (the "Editorial" in the brief).
  * - Body: Assistant – airy Hebrew sans. Body weight stays ≥400 for a 50+ audience
  *   (thin strokes hurt legibility); lighter weights only for large text.

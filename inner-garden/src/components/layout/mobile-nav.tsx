@@ -51,7 +51,7 @@ export function MobileNav({ items, joinHref }: MobileNavProps) {
           </ul>
         </nav>
 
-        <a href={joinHref} onClick={close} className={cn(buttonVariants({ size: "lg" }), "mt-auto w-full")}>
+        <a href={joinHref} onClick={close} className={cn(buttonVariants({ variant: "accent", size: "lg" }), "mt-auto w-full")}>
           {siteConfig.cta.primary}
         </a>
       </SheetContent>

@@ -168,7 +168,7 @@ export const join = {
 } as const
 
 /**
- * Meditative elements (sunrise prototype). Copy written for this build – draft, needs approval.
+ * Meditative elements (ADR-016). Copy written for this build – draft, needs approval.
  * The breathing moment is an invitation, not a therapeutic exercise (PRD §20).
  */
 export const breathing = {

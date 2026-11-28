@@ -13,7 +13,10 @@ Keep all file operations (create, edit, delete) inside this folder. Ask the user
 Hebrew RTL landing page for recruiting a founding-members group. The PRD (v1.0) is the source of requirements; MVP is a single landing page with **no database and no auth**.
 
 - Stack: Next.js 16 App Router, TypeScript strict, Tailwind CSS 4, shadcn/ui (Base UI, RTL mode), Motion, Lucide.
-- Status: Phases 01–03 done (all 12 landing sections; the lead form is UI-only with submit disabled). Next: Phase 04 motion, Phase 05 lead integration.
+- Status: Phases 01–03 done (all 12 landing sections; the lead form is UI-only with submit disabled). Design direction: "meditative wild garden at sunrise" (ADR-015) with meditative elements – breathing moment, a day in the garden, quiet interludes (ADR-016) – and the growth-stem signature (ADR-013). Next: Phase 05 lead integration.
+- Typography: Frank Ruhl Libre (headings, `font-heading`) + Assistant (body, weight ≥400). All primary "join" CTAs use the `accent` button variant (deep sunrise).
+- Motion: entrances may be slow (1.2s); hover/press feedback stays ~200ms. Every animation needs a reduced-motion path.
+- OneDrive: keep sync paused while running the dev server – it locks files (`os error 32`) and causes stale CSS.
 - Copy lives in `src/config/content.ts`; sections in `src/components/sections/`.
 - Always import `cn` from `@/lib/utils` (configured for the custom type scale – see ADR-008), never from `"cn"`.
 - Architecture decisions: `inner-garden/docs/decisions.md`. Read it before changing tokens, motion or shadcn components.

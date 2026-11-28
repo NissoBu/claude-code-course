@@ -33,7 +33,7 @@ export function Footer() {
           <ul className="flex flex-col">
             {mainNav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="inline-flex min-h-11 items-center text-base hover:text-primary-strong hover:underline">
+                <a href={item.href} className="inline-flex min-h-11 min-w-11 items-center text-base hover:text-primary-strong hover:underline">
                   {item.label}
                 </a>
               </li>
@@ -51,7 +51,7 @@ export function Footer() {
           <ul className="flex flex-col">
             {legal.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="inline-flex min-h-11 items-center text-base hover:text-primary-strong hover:underline">
+                <a href={l.href} className="inline-flex min-h-11 min-w-11 items-center text-base hover:text-primary-strong hover:underline">
                   {l.label}
                 </a>
               </li>

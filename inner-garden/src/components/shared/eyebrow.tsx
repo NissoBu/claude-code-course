@@ -17,7 +17,7 @@ export function Eyebrow({
     <p
       className={cn(
         "inline-flex items-center gap-2 text-lg font-semibold tracking-wide",
-        tone === "onPrimary" ? "text-primary-foreground" : "text-accent-strong",
+        tone === "onPrimary" ? "text-primary-foreground" : "text-accent-deep", // accent-deep: ≥5.6 on every light surface incl. clay
         className
       )}
     >

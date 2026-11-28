@@ -20,9 +20,9 @@ export function Founder() {
           <figure className="relative">
             <div
               aria-hidden="true"
-              className="absolute inset-0 translate-x-4 translate-y-4 rounded-organic bg-secondary"
+              className="absolute inset-0 translate-x-3 translate-y-3 rounded-arch bg-secondary/50"
             />
-            <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-organic border-2 border-dashed border-secondary-strong/40 bg-muted">
+            <div className="relative grid aspect-[3/4] place-items-center overflow-hidden rounded-arch border-2 border-dashed border-secondary-strong/40 bg-muted">
               <div className="flex flex-col items-center gap-3 p-6 text-center text-muted-foreground">
                 <UserRoundIcon aria-hidden="true" className="size-16 text-secondary-strong" />
                 <span className="text-base">כאן תופיע תמונה אישית ואותנטית של המייסד</span>

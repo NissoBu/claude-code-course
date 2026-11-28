@@ -13,7 +13,7 @@ const dawn = (i: number) => ({ "--dawn-index": i }) as React.CSSProperties
 
 /**
  * Section 02 – Hero. The only h1 on the page.
- * Sunrise prototype: a calm focal message bathed in soft morning light – no pulsing or bouncing
+ * ADR-015: a calm focal message bathed in soft morning light – no pulsing or bouncing
  * elements. The PRD's two CTAs stay (one filled, one quiet), because calm ≠ directionless.
  */
 export function Hero() {

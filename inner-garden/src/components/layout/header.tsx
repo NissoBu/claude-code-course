@@ -37,7 +37,7 @@ export function Header({ className }: { className?: string }) {
         <DesktopNav items={mainNav} />
 
         <div className="flex items-center gap-2">
-          <a href={joinHref} className={cn(buttonVariants({ size: "sm" }), "header-cta hidden sm:inline-flex")}>
+          <a href={joinHref} className={cn(buttonVariants({ variant: "accent", size: "sm" }), "header-cta hidden sm:inline-flex")}>
             {siteConfig.cta.primary}
           </a>
           <MobileNav items={mainNav} joinHref={joinHref} />

@@ -4,7 +4,7 @@
 
 /*
  * Inner Garden – Design Tokens
- * מקור הצבעים: PRD סעיף 10. יחסי ניגודיות מתועדים ב-docs/decisions.md.
+ * כיוון "גן בזריחה" (ADR-015), שהחליף את פלטת ה-PRD הראשונית. יחסי ניגודיות: docs/decisions.md.
  * כלל: accent ו-secondary הבהירים משמשים לרקעים ולקישוט בלבד.
  *       לטקסט על רקע בהיר משתמשים בגרסאות ה-strong.
  * האתר בגרסה בהירה בלבד ב-MVP (אין מצב כהה).
@@ -12,8 +12,8 @@
 
 :root {
   /*
-   * PROTOTYPE – "Meditative wild garden at sunrise" (Wabi-Sabi / Japandi), branch design/sunrise-prototype.
-   * Measured with contrast.mjs (WCAG 2.2 gate, APCA Lc info). Previous palette: see git main.
+   * "Meditative wild garden at sunrise" (Wabi-Sabi / Japandi) – adopted, ADR-015.
+   * Measured with contrast.mjs (WCAG 2.2 gate, APCA Lc info). Previous palette: git history (commit 3edaf0a).
    */
   /* — Brand palette — */
   --brand-primary: #3b624b; /* moss – white text 6.92 / Lc 89 */
@@ -172,7 +172,7 @@
   --radius-4xl: calc(var(--radius) * 3);
 
   /* shadows – soft, warm */
-  /* barely-there warm shadows (sunrise prototype) */
+  /* barely-there warm shadows (ADR-015) */
   --shadow-soft: 0 10px 30px -10px rgb(36 46 38 / 0.06);
   --shadow-lift: 0 18px 44px -14px rgb(36 46 38 / 0.1);
 
@@ -195,7 +195,7 @@
 
 /* section rhythm – spacing scale: Tailwind default (--spacing: 0.25rem) */
 @utility section-y {
-  /* 100–140px: slow, unhurried rhythm (sunrise prototype) */
+  /* 100–140px: slow, unhurried rhythm (ADR-015) */
   padding-block: clamp(6.25rem, 5.36rem + 2.86vw, 8.75rem);
 }
 
@@ -318,14 +318,14 @@
     [data-reveal] {
       animation: reveal-up var(--ease-organic) both;
       animation-timeline: view();
-      /* sunrise prototype: a longer range = a slower, more meditative unfolding */
+      /* ADR-015: a longer range = a slower, more meditative unfolding */
       animation-range: entry calc(var(--reveal-index, 0) * 6%) entry calc(90% + var(--reveal-index, 0) * 6%);
     }
   }
 }
 
 /*
- * Meditative entrance for the hero copy: a slow 1.2s fade on first paint (sunrise prototype).
+ * Meditative entrance for the hero copy: a slow 1.2s fade on first paint (ADR-015).
  * Entrances may be slow; hover/press feedback stays ~200ms so the UI never feels unresponsive.
  */
 @keyframes dawn-in {

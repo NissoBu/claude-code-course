@@ -14,7 +14,7 @@ import { interludes } from "@/config/content"
 
 /**
  * Landing page – section order follows the user journey (PRD §8–9).
- * Sunrise prototype adds meditative pacing: a breathing moment after the recognition
+ * Meditative pacing (ADR-016): a breathing moment after the recognition
  * section, and two quiet interludes that let the reader pause between dense sections.
  */
 export default function HomePage() {

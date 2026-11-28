@@ -2,7 +2,6 @@ import { CompassIcon, KeyRoundIcon, MessagesSquareIcon } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { Container } from "@/components/shared/container"
-import { OrganicShape } from "@/components/shared/organic-shape"
 import { Section } from "@/components/shared/section"
 import { SectionHeading } from "@/components/shared/section-heading"
 import { Reveal } from "@/components/motion/reveal"
@@ -18,9 +17,7 @@ export function FoundingMembers() {
   return (
     <Section id="founding" aria-labelledby="founding-title" stem={{ leaves: [0.3, 0.7] }}>
       <Container>
-        <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-muted px-6 py-12 md:px-14 md:py-16">
-          <OrganicShape variant="seed" color="secondary" className="absolute -end-20 -top-24 -z-10 size-80 opacity-60" />
-          <OrganicShape variant="pebble" color="accent" className="absolute -start-16 -bottom-20 -z-10 size-56 opacity-30" />
+        <div className="squircle relative isolate overflow-hidden rounded-[2.5rem] border border-border bg-clay px-6 py-12 [--squircle-radius:2.5rem] md:px-14 md:py-16">
 
           <div className="flex flex-col gap-12">
             <Reveal>
@@ -50,7 +47,7 @@ export function FoundingMembers() {
             </Stagger>
 
             <Reveal className="flex justify-center">
-              <a href={joinHref} className={buttonVariants({ size: "lg" })}>
+              <a href={joinHref} className={buttonVariants({ variant: "accent", size: "lg" })}>
                 {siteConfig.cta.primary}
               </a>
             </Reveal>

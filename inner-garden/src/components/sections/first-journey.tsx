@@ -21,7 +21,7 @@ export function FirstJourney() {
           {journey.steps.map((step, i) => (
             <li key={step.title}>
               <Reveal index={i}>
-                <div className="relative rounded-3xl bg-surface p-6 shadow-soft">
+                <div className="relative rounded-3xl border border-border bg-surface p-6 shadow-soft">
                   <span
                     aria-hidden="true"
                     className="absolute -start-10 top-6 grid size-8 place-items-center rounded-full border-4 border-background bg-primary text-sm font-bold text-primary-foreground"
